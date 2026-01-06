@@ -1,0 +1,1 @@
+This documents hopefully interesting things I learned while building this code.
