@@ -2,7 +2,7 @@
 
 I want to be able to [cache the calculated data](https://github.com/bolsinga/site/issues/1252) (ie various rankings, sort tokens, processed Music data). Then this data will be able to be used right on launch. Then if the downloaded data is newer, new data would be re-calculated.
 
-At first I decided I wanted to make this data smaller. The [`Digests`](https://github.com/search?q=repo%3Abolsinga%2Fsite+path%3A%2F%5B%5E%2B%5DDigest.swift%2F&type=code) in the code had some redundancy, I only wanted them to have what was necessary to display the information, and link to what it needed to link to. Originally I created them so that views would not have to look things up on display. They wound up having more data than necessary. I pruned them down to what was required.
+At first I decided I wanted to make this data smaller. The [`Digests`](https://github.com/search?q=repo%3Abolsinga%2Fsite+path%3A%2F%5B%5E%2B%5DDigest.swift%2F&type=code) in the code had some redundancy, I only wanted them to have what was necessary to display the information, and link to what it needed to link to. Originally I created them so that views would not have to look things up on display. They wound up having more data than necessary. So I pruned them down to what was required.
 
 All this data is computed at launch, right after the full set of data is pulled from the server. This application is very "optimistic". It will get all of the complete shows data from the network, convert it, and preprocess some data for faster sorting and ranking at runtime. It doesn't "care" if it takes long. It was a choice to be very simple versus being complicated to speed things up. All of this work is done before the UI is shown, while the first spinner happens. It's been pretty fast (even from the first version).
 
@@ -18,11 +18,11 @@ So I made a local edit to the program so that it would `exit(0)` [right after cr
 
 In Instruments, I used the memory allocation tool. In particular, I wanted to watch the memory that was "Created & Destroyed". This gives insight into work that is done, but then thrown away.
 
-## Don't `filter{}.count`
+## Use `count(where:)` Not `filter{}.count`
 
 Then I learned something I didn't expect. I saw lots of arrays of `Show` that were being thrown away! I was surprised to see this. It was about 25 MB of transient data! Instruments allows you to examine the call stack (sort of like the step-by-step directions) to where this was occurring. I looked and it was code that counts how many artists were at a venue, how many shows at a venue, etc. This code was taking an array, `filter`ing it on a condition, and calling `.count`. The logic seems straight forward. However that `.filter` creates a new array, counts the items, and tosses the array it created. I looked and found out about `count(where:)` and the array is no longer copied. I can't remember how much memory it saved, but [the fix helped](https://github.com/bolsinga/site/pull/1287)!
 
-## Use `compactMap` with conditionals instead of `filter`
+## Use `compactMap{}` with conditionals returning `nil` instead of `filter{}.map{}`
 
 There were still more copies of `Array<Show>` going on, and my code had more `.filter`s to examine. The next culprit was code that `.filter`s the `Show` (ie `Show`s at a particular `Venue`), and then pulled the `Date` out to find all the dates a show was at a venue. My [solution here was to use `.compactMap`](https://github.com/bolsinga/site/pull/1288). The closure would determine if the `Show` was at a `Venue`, if not return `nil`, else return the `Date`.
 
