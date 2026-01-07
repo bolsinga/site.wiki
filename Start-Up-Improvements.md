@@ -32,7 +32,7 @@ The next one I wasn't expecting was when getting `DateComponent`s from a `Show`'
 
 ## Don't do extra work
 
-The last large chunk of transient memory I found before writing this had to do with `Regex`. On launch the application will make names simpler to sort as they would be sorted by a library. It removes leading punctuation and words like "the". This way "The Cars" will sort under "C", for example. It also was used to quickly build a map of the sections names should be under, for quick lookup at runtime. 
+The last large chunk of transient memory I found before writing this had to do with `Regex`. On launch the application will make names simpler to sort as they would be sorted by a library. It removes leading punctuation and words like "the". This way "The Sea And Cake" will sort under "S", for example. It also was used to quickly build a map of the sections names should be under, for quick lookup at runtime. 
 
 I actually recognized this problem while creating the `Regex` code. I wanted to build a struct that would re-use a `Regex` instead of re-building one each call. At the time, I couldn't figure out the swift syntax for this (`Regex` uses a builder pattern and lots of generics). Looking at this with the tool I realized one simpler fix that could be done with the same syntax, and reduce the work by half. I realized that every name in the data was run through the `Regex` twice! I [fixed that by doing the work once up front](https://github.com/bolsinga/site/pull/1294), and sending this data to the two places that require it. That alone saved 40 MB!
 
