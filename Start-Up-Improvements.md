@@ -22,9 +22,9 @@ In Instruments, I used the memory allocation tool. In particular, I wanted to wa
 
 Then I learned something I didn't expect. I saw lots of arrays of `Show` that were being thrown away! I was surprised to see this. It was about 25 MB of transient data! Instruments allows you to examine the call stack (sort of like the step-by-step directions) to where this was occurring. I looked and it was code that counts how many artists were at a venue, how many shows at a venue, etc. This code was taking an array, `filter`ing it on a condition, and calling `.count`. The logic seems straight forward. However that `.filter` creates a new array, counts the items, and tosses the array it created. I looked and found out about `count(where:)` and the array is no longer copied. I can't remember how much memory it saved, but [the fix helped](https://github.com/bolsinga/site/pull/1287)!
 
-## Use `compactMap{}` with conditionals returning `nil` instead of `filter{}.map{}`
+## Use `compactMap{}.count` with conditionals returning `nil` instead of `filter{}.map{}.count`
 
-There were still more copies of `Array<Show>` going on, and my code had more `.filter`s to examine. The next culprit was code that `.filter`s the `Show` (ie `Show`s at a particular `Venue`), and then pulled the `Date` out to find all the dates a show was at a venue. My [solution here was to use `.compactMap`](https://github.com/bolsinga/site/pull/1288). The closure would determine if the `Show` was at a `Venue`, if not return `nil`, else return the `Date`.
+There were still more copies of `Array<Show>` going on, and my code had more `.filter`s to examine. The next culprit was code that `.filter`s the `Show` to count the span of years an artist was at a venue (for example). My [solution here was to use `.compactMap`](https://github.com/bolsinga/site/pull/1288). The closure would determine if the `Show` was at a `Venue`, if not return `nil`, else return the `Date`.
 
 ## Re-use data created on heap for frequently used code
 
