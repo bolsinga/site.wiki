@@ -42,12 +42,12 @@ Then I spent some time to learn how to have the `Regex` as a property. Then this
 
 # Results
 
-I modified a copy of the code before this memory reduction work and after, both variants exiting the program after the data has been created. I ran it 5 times for each mode. Here are the results for this small amount of work done.
+I modified a copy of the code before this memory reduction work and after, both variants exiting the program after the data has been created. I ran it 5 times for each mode. Here are the results for this small amount of work done. I selected "All Heap & Anonymous VM" in Instruments, and put the data into a Numbers sheet.
 
-|              | Category                | Persistent Bytes (MiB) | # Persistent | # Transient | Total Bytes (MiB) | # Total  | Execution Time |
-|--------------|-------------------------|------------------------|--------------|-------------|-------------------|----------|----------------|
-| Pre Average  | All Heap & Anonymous VM | 26.868                 | 71302.6      | 878615.2    | 189.446           | 949917.8 | 2.0348         |
-| Post Average | All Heap & Anonymous VM | 24.842                 | 60841.8      | 249181.4    | 107.944           | 310023.2 | 1.4324         |
-| Change       |                         | 7.54%                  | 14.67%       | 71.64%      | 43.02%            | 67.36%   | 29.60%         |
+|              | Persistent Bytes (MiB) | # Persistent | # Transient | Total Bytes (MiB) | # Total  | Execution Time |
+|--------------|------------------------|--------------|-------------|-------------------|----------|----------------|
+| Pre Average  | 26.868                 | 71302.6      | 878615.2    | 189.446           | 949917.8 | 2.0348         |
+| Post Average | 24.842                 | 60841.8      | 249181.4    | 107.944           | 310023.2 | 1.4324         |
+| Reduction    | 7.54%                  | 14.67%       | 71.64%      | 43.02%            | 67.36%   | 29.60%         |
 
 These are great results, and I didn't even look at "hot" code. I just looked at allocations.
