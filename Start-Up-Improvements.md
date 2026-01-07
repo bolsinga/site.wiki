@@ -24,7 +24,7 @@ Then I learned something I didn't expect. I saw lots of arrays of `Show` that we
 
 ## Use `compactMap{}.count` with conditionals returning `nil` instead of `filter{}.map{}.count`
 
-There were still more copies of `Array<Show>` going on, and my code had more `.filter`s to examine. The next culprit was code that `.filter`s the `Show` to count the span of years an artist was at a venue (for example). My [solution here was to use `.compactMap`](https://github.com/bolsinga/site/pull/1288). The closure would determine if the `Show` was at a `Venue`, if not return `nil`, else return the `Date`.
+There were still more copies of `Array<Show>` going on, and my code had more `.filter`s to examine. The next culprit was code that `.filter`s the `Show` to count the span of years an artist was at a venue (for example). My [solution here was to use `.compactMap`](https://github.com/bolsinga/site/pull/1288).
 
 ## Re-use data created on heap for frequently used code
 
